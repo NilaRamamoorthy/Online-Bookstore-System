@@ -1,18 +1,14 @@
-
 <!DOCTYPE html>
 <html>
 <head>
     <title>Online Bookstore</title>
-    <style>
-        body { font-family: sans-serif; padding: 20px; }
-        nav a { margin-right: 10px; }
-    </style>
 </head>
 <body>
     <nav>
-        <a href="{% url 'book_list' %}">All Books</a>
-        <a href="{% url 'authors' %}">Authors</a>
-        <a href="{% url 'categories' %}">Categories</a>
+        <a href="{% url 'book_list' %}">Books</a> |
+        <a href="{% url 'authors' %}">Authors</a> |
+        <a href="{% url 'categories' %}">Categories</a> |
+        <a href="{% url 'add_book' %}">Add Book</a>
     </nav>
     <hr>
     {% block content %}{% endblock %}

@@ -5,8 +5,7 @@
     {% for book in author.books.all %}
       <li>{{ book.title }} — ₹{{ book.price }}</li>
     {% empty %}
-      <li>No books found for this author.</li>
+      <li>No books found.</li>
     {% endfor %}
   </ul>
-  <p><a href="{% url 'authors' %}">← All authors</a></p>
 {% endblock %}
