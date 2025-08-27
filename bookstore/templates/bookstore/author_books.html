@@ -1,0 +1,12 @@
+{% extends 'bookstore/base.html' %}
+{% block content %}
+  <h2>Books by {{ author.name }}</h2>
+  <ul>
+    {% for book in author.books.all %}
+      <li>{{ book.title }} — ₹{{ book.price }}</li>
+    {% empty %}
+      <li>No books found for this author.</li>
+    {% endfor %}
+  </ul>
+  <p><a href="{% url 'authors' %}">← All authors</a></p>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'bookstore/base.html' %}
+{% block content %}
+  <h2>{{ book.title }}</h2>
+  <p><strong>Author:</strong> {{ book.author.name }}</p>
+  <p><strong>Price:</strong> ₹{{ book.price }}</p>
+  <p><strong>Categories:</strong>
+    {% for category in book.categories.all %}
+      {{ category.name }}{% if not forloop.last %}, {% endif %}
+    {% endfor %}
+  </p>
+  <p><a href="{% url 'book_list' %}">← Back to book list</a></p>
+{% endblock %}

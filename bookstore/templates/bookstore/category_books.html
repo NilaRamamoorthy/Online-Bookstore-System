@@ -1,0 +1,12 @@
+{% extends 'bookstore/base.html' %}
+{% block content %}
+  <h2>Books in "{{ category.name }}"</h2>
+  <ul>
+    {% for book in category.books.all %}
+      <li>{{ book.title }} by {{ book.author.name }} — ₹{{ book.price }}</li>
+    {% empty %}
+      <li>No books in this category.</li>
+    {% endfor %}
+  </ul>
+  <p><a href="{% url 'categories' %}">← All categories</a></p>
+{% endblock %}
